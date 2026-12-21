@@ -8,6 +8,38 @@ This project was developed as part of my Computer Organization coursework at Ohi
 
 ## Processor Architecture
 
+```mermaid
+flowchart LR
+    IF["Instruction Fetch"]
+    ID["Instruction Decode"]
+    EX["Execute"]
+    MEM["Memory Access"]
+    WB["Write Back"]
+
+    IF --> IFID["IF/ID"]
+    IFID --> ID
+    ID --> IDEX["ID/EX"]
+    IDEX --> EX
+    EX --> EXMEM["EX/MEM"]
+    EXMEM --> MEM
+    MEM --> MEMWB["MEM/WB"]
+    MEMWB --> WB
+
+    HDU["Hazard Detection Unit"]
+    FU["Forwarding Unit"]
+
+    ID -.-> HDU
+    HDU -.-> IF
+    HDU -.-> ID
+
+    EXMEM -.-> FU
+    MEMWB -.-> FU
+    FU -.-> EX
+
+    WB -->|Register Writeback| ID
+    ID -.->|Branch Control| IF
+```
+
 The processor consists of five pipeline stages:
 
 | Stage | Description |
